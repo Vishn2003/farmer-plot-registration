@@ -1,13 +1,18 @@
 import 'package:flutter/foundation.dart';
 
 class AppConfig {
+  static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
+
   /// Default backend URL:
-  /// - Android Emulator uses 10.0.2.2 to reach host localhost:5000
-  /// - Web / Desktop / iOS Simulator uses localhost:5000
+  /// - Uses --dart-define=API_BASE_URL=... if provided at build time
+  /// - Otherwise connects to the live Render production API
   static String get defaultApiBaseUrl {
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://192.168.50.233:5000';
+    if (_envBaseUrl.isNotEmpty) {
+      return _envBaseUrl;
     }
-    return 'http://localhost:5000';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return 'https://agriplot-api.onrender.com';
+    }
+    return 'https://agriplot-api.onrender.com';
   }
 }

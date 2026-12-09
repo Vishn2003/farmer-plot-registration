@@ -2,6 +2,18 @@
 
 Full-stack **Farmer Land Plot Registration** platform built with **React + Vite** (Web), **Flutter** (Android/iOS Mobile), **Node.js + Express** (REST API), and **PostgreSQL**.
 
+## Live Links & Downloads
+
+| Component | Link |
+| :--- | :--- |
+| **Web Application (Vercel)** | https://farmer-plot-registration.vercel.app |
+| **Backend API (Render)** | https://agriplot-api.onrender.com/api/health/db |
+| **Android Mobile APK (GitHub Releases)** | https://github.com/Vishn2003/farmer-plot-registration/releases/latest |
+
+> **Demo Logins (change in production):**
+> - **Field Officer:** `officer@farmerplot.local` / `Officer@123`
+> - **Admin:** `admin@farmerplot.local` / `Admin@123`
+
 ## Key Features
 
 - **Role-Based Authentication:** Separate portals for **Admin** and **Field Officer** (JWT + `bcryptjs`).
