@@ -1,7 +1,7 @@
 import { ArrowLeft, Pencil, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, getApiError } from '../../api/client';
+import { api, getApiError, resolveMediaUrl } from '../../api/client';
 import { PlotMap } from '../../components/PlotMap';
 
 export function PlotDetails({ isAdmin = false }) {
@@ -125,7 +125,7 @@ export function PlotDetails({ isAdmin = false }) {
               Farmer Digital Signature
             </div>
             <img
-              src={plot.farmer.signature_url}
+              src={resolveMediaUrl(plot.farmer.signature_url)}
               alt="Farmer digital signature"
               className="sig-preview"
             />
@@ -135,7 +135,7 @@ export function PlotDetails({ isAdmin = false }) {
         <div className="card">
           <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>Plot Photo</h2>
           <img
-            src={plot.plot_photo_url}
+            src={resolveMediaUrl(plot.plot_photo_url)}
             alt={plot.plot_title}
             className="preview-img"
             style={{ maxHeight: '340px' }}

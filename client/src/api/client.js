@@ -1,8 +1,19 @@
 import axios from 'axios';
 
+export const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
 export const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_ORIGIN ? `${API_ORIGIN}/api` : '/api',
 });
+
+export function resolveMediaUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('blob:')) {
+    return url;
+  }
+  const normalized = url.startsWith('/') ? url : `/${url}`;
+  return API_ORIGIN ? `${API_ORIGIN}${normalized}` : normalized;
+}
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('agriplot_token');

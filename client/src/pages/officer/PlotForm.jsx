@@ -1,7 +1,7 @@
 import { ArrowLeft, PlusCircle, Save, Upload, UserCheck, UserPlus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { api, getApiError } from '../../api/client';
+import { api, getApiError, resolveMediaUrl } from '../../api/client';
 import { PlotMap } from '../../components/PlotMap';
 import { SignaturePad } from '../../components/SignaturePad';
 
@@ -68,8 +68,8 @@ export function PlotForm({ isAdmin = false }) {
           survey_no: p.survey_no,
           boundary_coords: Array.isArray(p.boundary_coords) ? p.boundary_coords : [],
         });
-        setPlotPhotoPreview(p.plot_photo_url);
-        setExistingSignatureUrl(p.farmer.signature_url);
+        setPlotPhotoPreview(resolveMediaUrl(p.plot_photo_url));
+        setExistingSignatureUrl(resolveMediaUrl(p.farmer.signature_url));
       })
       .catch((err) => setError(getApiError(err, 'Failed to load plot details')))
       .finally(() => setLoading(false));
@@ -309,7 +309,7 @@ export function PlotForm({ isAdmin = false }) {
                       </div>
                     </div>
                     <img
-                      src={selectedFarmer.signature_url}
+                      src={resolveMediaUrl(selectedFarmer.signature_url)}
                       alt={`${selectedFarmer.name} signature`}
                       className="sig-preview"
                       style={{ maxHeight: '56px', maxWidth: '150px' }}

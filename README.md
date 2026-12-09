@@ -134,3 +134,19 @@ cd mobile
 flutter analyze
 flutter test
 ```
+
+---
+
+## 4. Deploy Online 24/7 (Neon + Render + Vercel)
+
+1. **PostgreSQL ([Neon](https://neon.tech)):** Create a free PostgreSQL database and copy its `DATABASE_URL` (`?sslmode=require`).
+2. **Backend API ([Render](https://render.com)):**
+   - Connect your GitHub repo using [render.yaml](render.yaml) (or create a Web Service with Root Directory `server`, Build `npm install`, Start `npm start`).
+   - Set environment variables: `DATABASE_URL`, `JWT_SECRET` (random 32+ chars), `AADHAAR_ENCRYPTION_KEY` (64 hex chars), and `CLIENT_ORIGIN` (your Vercel URL, e.g. `https://agriplot.vercel.app`).
+   - Copy your Render URL (e.g. `https://agriplot-api.onrender.com`).
+3. **React Web App ([Vercel](https://vercel.com)):**
+   - Import the repo with **Root Directory** `client` (`client/vercel.json` handles SPA routing).
+   - Set Environment Variable `VITE_API_BASE_URL=https://agriplot-api.onrender.com` and deploy.
+4. **Mobile APK:** Open **AgriPlot** on any phone → tap **Backend Server URL** → enter `https://agriplot-api.onrender.com` and sign in!
+
+> **Note on Free Tier Storage:** Render's free Web Service resets local disk (`server/uploads/`) when sleeping or redeploying; for permanent production image storage, pair `server/` with S3/R2/Cloudinary or Render Persistent Disk.

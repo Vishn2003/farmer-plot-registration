@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRightLeft, Eye, Pencil, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, getApiError } from '../../api/client';
+import { api, getApiError, resolveMediaUrl } from '../../api/client';
 
 export function OfficerFarmers() {
   const { id } = useParams();
@@ -114,7 +114,7 @@ export function OfficerFarmers() {
 
                 <div className="actions-row">
                   <img
-                    src={farmer.signature_url}
+                    src={resolveMediaUrl(farmer.signature_url)}
                     alt={`${farmer.name} signature`}
                     className="sig-preview"
                     style={{ maxHeight: '54px', maxWidth: '140px' }}
