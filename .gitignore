@@ -1,0 +1,45 @@
+# Dependencies & builds
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Uploaded farmer photos & digital signatures (keep folders only)
+server/uploads/photos/*
+server/uploads/signatures/*
+!server/uploads/photos/.gitkeep
+!server/uploads/signatures/.gitkeep
+
+# Flutter / Android / iOS build artifacts & signing keys
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/.pub/
+mobile/coverage/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/key.properties
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.pem
+*.key
